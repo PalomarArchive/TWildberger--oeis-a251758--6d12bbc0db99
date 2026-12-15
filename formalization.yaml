@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Least Solution to OEIS A251758 Conjecture
+  description: An unconditional, sorry-free, native_decide-free Lean 4 proof resolving Robert G.
+    Wilson v's December 18, 2014 open problem on OEIS A251758 (formalized as theorem
+    OeisA251758.conjecture in google-deepmind/formal-conjectures). Proves that
+    p#12 / p#4 = 11 * 13 * 17 * 19 * 23 * 29 * 31 * 37 = 35,336,848,261 is the least integer
+    x >= 2 for which floor(x^2 / sum_{i=1}^{k-1} d_i d_{i+1}) = 8, where 1 = d_1 < ... < d_k = x
+    are the positive divisors of x in increasing order.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+  - 11Y70
+  - 68V20
+sources:
+- title: 'OEIS Sequence A251758: Floor of n^2 divided by the sum of products of consecutive divisors of n'
+  authors:
+  - Robert G. Wilson v
+  - Michel Marcus
+  type: web
+  relationship: formalizes
+  id: https://oeis.org/A251758
+  location: https://oeis.org/A251758
+  note: Resolves Robert G. Wilson v's open question of December 18, 2014 ("For n=8, x = p#12/p#4,
+    ... But is p#12/p#4 the least such x?") in the affirmative.
+- title: 'Formal Conjectures: FormalConjectures/OEIS/251758.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/251758.lean
+  note: Exact problem statement matching OeisA251758.a and OeisA251758.conjecture verbatim.
+- title: 'Resolution of the OEIS A251758 Minimal Solution Question'
+  authors:
+  - Yi Yu
+  type: paper
+  relationship: background
+  id: https://doi.org/10.5281/zenodo.24803760
+  location: https://doi.org/10.5281/zenodo.24803760
+  note: Informal LaTeX preprint (December 2026) proving the minimal x for a(x) = 8 without a Lean
+    formalization; the present repository provides an independent, self-contained Lean 4 proof via
+    divisor-reversal sublist monotonicity and a 3,256-node pure-integer branch-and-bound certificate.
+status:
+  scope: Complete unconditional proof of OeisA251758.conjecture with exact stock-Mathlib statement
+    alignment, zero sorrys, zero custom axioms, and zero native_decide compiler-trust axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    - Claude Opus 5.5
+    - GPT-6.2
+    - Kimi K3.1 Pro
+    framework: Google Antigravity + mumo deliberation
+    tool_setup: Candidate de-collision across google-deepmind/formal-conjectures and Palomar,
+      multi-model mathematical blueprint pressure-testing via mumo, Lean 4 proof formalization,
+      and six-kernel independent proof verification via lake comparator --paranoid (leanchecker,
+      leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron).
+fidelity:
+  divergences: []
+review:
+  status: Author-reviewed and verified across all six bundled Lean 4.36.0 proof kernels.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: OeisA251758
+  statements:
+  - source: Robert G. Wilson v open question on OEIS A251758 (18 Dec 2014)
+    lean: OeisA251758.conjecture
+    module: Solution
+    status: proved
+    note: Verbatim definition of OeisA251758.a and Nat.kthPrimorial matching google-deepmind/formal-conjectures.
+acknowledgements: Mathlib, Lean 4, Google DeepMind Formal Conjectures, OEIS Foundation, and the
+  authors of lean4lean, nanoda_rs, con-leche, and con-ron.
